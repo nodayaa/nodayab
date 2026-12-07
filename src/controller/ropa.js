@@ -20,9 +20,19 @@ const getDetalleRopa = async (req, res) => {
 
 const postRopa = async (req, res) => {
     const nombre = req.body.nombre;
+    if (nombre === '' || nombre === undefined) {
+        return res.status(400).json({
+            error: 'Es obligatorio poner un nombre'
+        });
+    }
     const talla = req.body.talla;
     const disponibilidad = req.body.disponibilidad;
     const precio = req.body.precio;
+    if (precio < 0) {
+        return res.status(400).json({
+            error: 'El precio no válido. Debe ser un número positivo'
+        });
+    }
     const fecha_publicacion = req.body.fecha_publicacion;
     const color = req.body.color;
 
@@ -63,9 +73,19 @@ const putRopa = async (req, res) => {
     }
 
     const nombre = req.body.nombre;
+    if (nombre === '' || nombre === undefined) {
+        return res.status(400).json({
+            error: 'Es obligatorio poner un nombre'
+        });
+    }
     const talla = req.body.talla;
     const disponibilidad = req.body.disponibilidad;
     const precio = req.body.precio;
+    if (precio < 0) {
+        return res.status(400).json({
+            error: 'El precio no es válido. Debe ser un número positivo'
+        });
+    }
     const fecha_publicacion = req.body.fecha_publicacion;
     const color = req.body.color;
 
