@@ -1,0 +1,91 @@
+import { getListado, getDetalle, register, remove, update } from '../service/ropa.js';
+
+const getRopa = async (req, res) => {
+    const result = await getListado();
+
+    return res.status(200).json(result);
+}
+
+const getDetalleRopa = async (req, res) => {
+    const id = req.params.id;
+    const result = await getDetalle(id);
+
+    if(result === undefined) {
+        return res.status(404).json({
+            error: 'Esa prenda no existe'
+        });
+    }
+    return res.status(200).json(result);
+}
+
+const postRopa = async (req, res) => {
+    const nombre = req.body.nombre;
+    const talla = req.body.talla;
+    const disponibilidad = req.body.disponibilidad;
+    const precio = req.body.precio;
+    const fecha_publicacion = req.body.fecha_publicacion;
+    const color = req.body.color;
+
+    const inserted = await register(nombre, talla, disponibilidad, precio, fecha_publicacion, color);
+
+    return res.status(201).json({
+        id: inserted[0],
+        nombre: nombre,
+        talla: talla,
+        disponibilidad: disponibilidad,
+        precio: precio,
+        fecha_publicacion: fecha_publicacion,
+        color: color
+    });
+}
+
+const deleteRopa = async(req, res) => {
+    const id = req.params.id;
+    const result = await getDetalle(id);
+    if (result === undefined) {
+        return res.status(404).json({
+            error: 'Esa prenda no existe'
+        });
+    }
+
+    await remove(id);
+    return res.status(204).end();
+}
+
+const putRopa = async (req, res) => {
+    const id = req.params.id;
+    const result = await getDetalle(id);
+
+    if(result === undefined) {
+        return res.status(404).json({
+            error: 'Esa prenda no existe'
+        });
+    }
+
+    const nombre = req.body.nombre;
+    const talla = req.body.talla;
+    const disponibilidad = req.body.disponibilidad;
+    const precio = req.body.precio;
+    const fecha_publicacion = req.body.fecha_publicacion;
+    const color = req.body.color;
+
+    await update(id, nombre, talla, disponibilidad, precio, fecha_publicacion, color);
+
+    return res.status(200).json({
+        id: id,
+        nombre: nombre,
+        talla: talla,
+        disponibilidad: disponibilidad,
+        precio: precio,
+        fecha_publicacion: fecha_publicacion,
+        color: color
+    });
+}
+
+export {
+    getRopa,
+    getDetalleRopa,
+    postRopa,
+    deleteRopa,
+    putRopa
+}
