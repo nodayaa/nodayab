@@ -33,6 +33,33 @@ app.get('/ropa/:id', async (req, res) => {
     return res.status(200).json(result);
 });
 
+app.post('/ropa', async (req, res) => {
+    const nombre = req.body.nombre;
+    const talla = req.body.talla;
+    const disponibilidad = req.body.disponibilidad;
+    const precio = req.body.precio;
+    const fecha_publicacion = req.body.fecha_publicacion;
+    const color = req.body.color;
+
+    const inserted = await db('ropa').insert({
+        nombre: nombre,
+        talla: talla,
+        disponibilidad: disponibilidad,
+        precio: precio,
+        fecha_publicacion: fecha_publicacion,
+        color: color
+    });
+    return res.status(201).json({
+        id: inserted[0],
+        nombre: nombre,
+        talla: talla,
+        disponibilidad: disponibilidad,
+        precio: precio,
+        fecha_publicacion: fecha_publicacion,
+        color: color
+    });
+});
+
 // Arrancar la aplicacion
 app.listen(8080, () => {
     console.log('Iniciando el backend en el puerto 8080');
