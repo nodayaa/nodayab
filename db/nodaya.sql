@@ -4,11 +4,11 @@
 CREATE TABLE ropa (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       nombre VARCHAR NOT NULL,
-      talla VARCHAR NOT NULL,
+      talla VARCHAR,
       disponibilidad BOOLEAN,
       precio DECIMAL CHECK (precio > 0) NOT NULL,
-      fecha_publicacion DATE NOT NULL,
-      color VARCHAR NOT NULL
+      fecha_publicacion DATE,
+      color VARCHAR
 );
 
 -- Crear:
