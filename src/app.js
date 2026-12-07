@@ -60,6 +60,21 @@ app.post('/ropa', async (req, res) => {
     });
 });
 
+app.delete('/ropa/:id', async (req, res) => {
+    const id = req.params.id;
+    const result = await db('ropa').select('*').where({id: id}).first();
+    if (result === undefined) {
+        return res.status(404).json({
+            error: 'Esa prenda no existe'
+        });
+    }
+
+    await db('ropa').del().where({id: id});
+
+    return res.status(204).end();
+});
+
+
 // Arrancar la aplicacion
 app.listen(8080, () => {
     console.log('Iniciando el backend en el puerto 8080');

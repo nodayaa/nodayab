@@ -32,7 +32,7 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "http://localhost:8080/ropa/1",
+          "raw": "http://localhost:8080/ropa/4",
           "protocol": "http",
           "host": [
             "localhost"
@@ -40,7 +40,7 @@
           "port": "8080",
           "path": [
             "ropa",
-            "1"
+            "4"
           ]
         }
       },
@@ -53,7 +53,7 @@
         "header": [],
         "body": {
           "mode": "raw",
-          "raw": "{\n    \"nombre\": \"Falda\",\n    \"talla\": \"m\",\n    \"disponibilidad\": true,\n    \"precio\": 30,\n    \"fecha_publicacion\": \"2026-12-25\",\n    \"color\": \"verde\"\n}",
+          "raw": "{\n    \"nombre\": \"Faldaaaa\",\n    \"talla\": \"m\",\n    \"disponibilidad\": true,\n    \"precio\": 30,\n    \"fecha_publicacion\": \"2026-12-25\",\n    \"color\": \"verde\"\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -69,6 +69,26 @@
           "port": "8080",
           "path": [
             "ropa"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "ropa",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/ropa/4",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "ropa",
+            "4"
           ]
         }
       },
