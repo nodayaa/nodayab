@@ -8,7 +8,7 @@
   },
   "item": [
     {
-      "name": "listado",
+      "name": "ropa",
       "request": {
         "method": "GET",
         "header": [],
@@ -41,6 +41,34 @@
           "path": [
             "ropa",
             "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "ropa",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"nombre\": \"Falda\",\n    \"talla\": \"m\",\n    \"disponibilidad\": true,\n    \"precio\": 30,\n    \"fecha_publicacion\": \"2026-12-25\",\n    \"color\": \"verde\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/ropa",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "ropa"
           ]
         }
       },
