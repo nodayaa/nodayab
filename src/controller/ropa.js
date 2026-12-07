@@ -4,7 +4,7 @@ const getRopa = async (req, res) => {
     const result = await getListado();
 
     return res.status(200).json(result);
-}
+};
 
 const getDetalleRopa = async (req, res) => {
     const id = req.params.id;
@@ -16,7 +16,7 @@ const getDetalleRopa = async (req, res) => {
         });
     }
     return res.status(200).json(result);
-}
+};
 
 const postRopa = async (req, res) => {
     const nombre = req.body.nombre;
@@ -47,7 +47,7 @@ const postRopa = async (req, res) => {
         fecha_publicacion: fecha_publicacion,
         color: color
     });
-}
+};
 
 const deleteRopa = async(req, res) => {
     const id = req.params.id;
@@ -60,7 +60,7 @@ const deleteRopa = async(req, res) => {
 
     await remove(id);
     return res.status(204).end();
-}
+};
 
 const putRopa = async (req, res) => {
     const id = req.params.id;
@@ -100,7 +100,7 @@ const putRopa = async (req, res) => {
         fecha_publicacion: fecha_publicacion,
         color: color
     });
-}
+};
 
 export {
     getRopa,
@@ -108,4 +108,4 @@ export {
     postRopa,
     deleteRopa,
     putRopa
-}
+};
