@@ -32,7 +32,7 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "http://localhost:8080/ropa/4",
+          "raw": "http://localhost:8080/ropa/3",
           "protocol": "http",
           "host": [
             "localhost"
@@ -40,7 +40,7 @@
           "port": "8080",
           "path": [
             "ropa",
-            "4"
+            "3"
           ]
         }
       },
@@ -89,6 +89,35 @@
           "path": [
             "ropa",
             "4"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "ropa",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"nombre\": \"Falda\",\n    \"talla\": \"m\",\n    \"disponibilidad\": true,\n    \"precio\": 30,\n    \"fecha_publicacion\": \"2026-12-25\",\n    \"color\": \"verde\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/ropa/3",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "ropa",
+            "3"
           ]
         }
       },
