@@ -32,7 +32,7 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "http://localhost:8080/ropa/3",
+          "raw": "http://localhost:8080/ropa/1",
           "protocol": "http",
           "host": [
             "localhost"
@@ -40,7 +40,27 @@
           "port": "8080",
           "path": [
             "ropa",
-            "3"
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "detalle 404",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/ropa/999",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "ropa",
+            "999"
           ]
         }
       },
@@ -53,7 +73,7 @@
         "header": [],
         "body": {
           "mode": "raw",
-          "raw": "{\n    \"nombre\": \"Short\",\n    \"talla\": \"xs\",\n    \"disponibilidad\": true,\n    \"precio\": 45,\n    \"fecha_publicacion\": \"2000-01-31\",\n    \"color\": \"rojo\"\n}",
+          "raw": "{\n    \"nombre\": \"Camiseta\",\n    \"talla\": \"xs\",\n    \"disponibilidad\": true,\n    \"precio\": 45,\n    \"fecha_publicacion\": \"2000-01-31\",\n    \"color\": \"verde\"\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -136,7 +156,7 @@
         "method": "DELETE",
         "header": [],
         "url": {
-          "raw": "http://localhost:8080/ropa/5",
+          "raw": "http://localhost:8080/ropa/1",
           "protocol": "http",
           "host": [
             "localhost"
@@ -144,7 +164,27 @@
           "port": "8080",
           "path": [
             "ropa",
-            "5"
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "ropa 404",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/ropa/999",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "ropa",
+            "999"
           ]
         }
       },
@@ -165,7 +205,7 @@
           }
         },
         "url": {
-          "raw": "http://localhost:8080/ropa/3",
+          "raw": "http://localhost:8080/ropa/1",
           "protocol": "http",
           "host": [
             "localhost"
@@ -173,7 +213,36 @@
           "port": "8080",
           "path": [
             "ropa",
-            "3"
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "ropa 404",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"nombre\": \"Pantalon\",\n    \"talla\": \"m\",\n    \"disponibilidad\": true,\n    \"precio\": 30,\n    \"fecha_publicacion\": \"2026-12-25\",\n    \"color\": \"verde\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/ropa/999",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "ropa",
+            "999"
           ]
         }
       },
@@ -194,7 +263,7 @@
           }
         },
         "url": {
-          "raw": "http://localhost:8080/ropa/3",
+          "raw": "http://localhost:8080/ropa/1",
           "protocol": "http",
           "host": [
             "localhost"
@@ -202,7 +271,7 @@
           "port": "8080",
           "path": [
             "ropa",
-            "3"
+            "1"
           ]
         }
       },
@@ -223,7 +292,7 @@
           }
         },
         "url": {
-          "raw": "http://localhost:8080/ropa/3",
+          "raw": "http://localhost:8080/ropa/1",
           "protocol": "http",
           "host": [
             "localhost"
@@ -231,7 +300,7 @@
           "port": "8080",
           "path": [
             "ropa",
-            "3"
+            "1"
           ]
         }
       },
