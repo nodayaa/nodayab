@@ -8,7 +8,7 @@ CREATE TABLE ropa (
       disponibilidad BOOLEAN,
       precio DECIMAL CHECK (precio > 0) NOT NULL,
       fecha_publicacion DATE,
-      color VARCHAR
+      color VARCHAR,
 );
 
 -- Crear:
