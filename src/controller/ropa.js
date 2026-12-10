@@ -8,13 +8,14 @@ const getRopa = async (req, res) => {
 
 const getDetalleRopa = async (req, res) => {
     const id = req.params.id;
-    const result = await getDetalle(id);
 
+    const result = await getDetalle(id);
     if(result === undefined) {
         return res.status(404).json({
             error: 'Esa prenda no existe'
         });
     }
+
     return res.status(200).json(result);
 };
 
@@ -35,8 +36,14 @@ const postRopa = async (req, res) => {
     }
     const fecha_publicacion = req.body.fecha_publicacion;
     const color = req.body.color;
+    const marca = req.body.marca;
+    if (marca === '' || marca === undefined) {
+        return res.status(400).json({
+            error: 'Es obligatorio poner una marca'
+        });
+    }
 
-    const inserted = await register(nombre, talla, disponibilidad, precio, fecha_publicacion, color);
+    const inserted = await register(nombre, talla, disponibilidad, precio, fecha_publicacion, color, marca);
 
     return res.status(201).json({
         id: inserted[0],
@@ -45,7 +52,8 @@ const postRopa = async (req, res) => {
         disponibilidad: disponibilidad,
         precio: precio,
         fecha_publicacion: fecha_publicacion,
-        color: color
+        color: color,
+        marca: marca
     });
 };
 
@@ -88,8 +96,14 @@ const putRopa = async (req, res) => {
     }
     const fecha_publicacion = req.body.fecha_publicacion;
     const color = req.body.color;
+    const marca = req.body.marca;
+    if (marca === '' || marca === undefined) {
+        return res.status(400).json({
+            error: 'Es obligatorio poner una marca'
+        });
+    }
 
-    await update(id, nombre, talla, disponibilidad, precio, fecha_publicacion, color);
+    await update(id, nombre, talla, disponibilidad, precio, fecha_publicacion, color, marca);
 
     return res.status(200).json({
         id: id,
@@ -98,7 +112,8 @@ const putRopa = async (req, res) => {
         disponibilidad: disponibilidad,
         precio: precio,
         fecha_publicacion: fecha_publicacion,
-        color: color
+        color: color,
+        marca: marca
     });
 };
 
